@@ -42,3 +42,8 @@ test('every course on file has coordinates', () => {
     assert.ok(Number.isFinite(c.lat) && Number.isFinite(c.lng), c.id);
   }
 });
+
+test('vercel.json is valid JSON', async () => {
+  const { readFile } = await import('node:fs/promises');
+  JSON.parse(await readFile(new URL('../vercel.json', import.meta.url), 'utf8'));
+});

@@ -1,6 +1,6 @@
 {
   "routes": [
     { "src": "^/(lib|test|research)(/.*)?$", "status": 404 },
-    { "src": "^/(dev\.js|package\.json|vercel\.json|README\.md)$", "status": 404 }
+    { "src": "^/(dev\\.js|package\\.json|vercel\\.json|README\\.md)$", "status": 404 }
   ]
 }
