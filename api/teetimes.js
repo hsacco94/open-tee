@@ -1,5 +1,5 @@
 // GET /api/teetimes?zip=02139&radius=20&date=2027-04-17&players=2&holes=18
-//                  [&lat=..&lng=..] [&sample=1]
+//                  [&lat=..&lng=..]
 
 import { searchTeeTimes } from '../lib/search.js';
 import { geocodeZip } from '../lib/geo.js';
@@ -36,9 +36,8 @@ export default async function handler(req, res) {
   const radius = Math.min(Math.max(Number(q.get('radius')) || 20, 1), 60);
   const players = Math.min(Math.max(Number(q.get('players')) || 1, 1), 4);
   const holes = ['9', '18'].includes(q.get('holes')) ? q.get('holes') : 'any';
-  const sample = q.get('sample') === '1';
 
-  const result = await searchTeeTimes({ origin, radius, date, players, holes, sample });
+  const result = await searchTeeTimes({ origin, radius, date, players, holes });
   res.setHeader('Cache-Control', 'no-store');
   return res.status(200).json({ ...result, origin });
 }

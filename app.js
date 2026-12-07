@@ -55,7 +55,6 @@ function readForm() {
     players: fd.get('players'),
     holes: fd.get('holes'),
     radius: fd.get('radius'),
-    sample: $('#sample').checked,
   };
 }
 
@@ -70,7 +69,6 @@ async function runSearch() {
   } else {
     return showError('Enter a 5-digit ZIP code, or use your location.');
   }
-  if (q.sample) params.set('sample', '1');
   localStorage.setItem(STORE_KEY, JSON.stringify(q));
 
   showError(null);
@@ -165,6 +163,13 @@ function fmtDate(iso) {
   return new Date(`${iso}T12:00:00`).toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
 }
 
+function bookTitle(t, c) {
+  const when = fmtTime(t.time).replace(/<[^>]+>/g, '');
+  return t.bookExact
+    ? `Opens ${c.name}'s booking page on the ${when} tee time`
+    : `Opens ${c.name}'s booking page; pick ${fmtDate(data.date)} at ${when} there`;
+}
+
 function spotsDots(n) {
   if (n == null) return '<span class="muted">—</span>';
   return `<span class="spots" title="${n} open spot${n === 1 ? '' : 's'}">${[1, 2, 3, 4].map((i) => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</span>`;
@@ -175,7 +180,6 @@ function render() {
   const live = data.courses.filter((c) => c.status === 'ok').length;
   const where = data.origin.label || 'you';
 
-  $('#sample-banner').hidden = !data.sample;
   $('#summary').innerHTML =
     `${rows.length.toLocaleString()} tee time${rows.length === 1 ? '' : 's'}` +
     `${data.teeTimes.length !== rows.length ? ` <span class="muted">of ${data.teeTimes.length}</span>` : ''}` +
@@ -200,7 +204,7 @@ function render() {
         <td class="num t-holes">${t.holes ?? '—'}</td>
         <td class="num t-spots">${spotsDots(t.spots)}</td>
         <td class="num t-price">${t.price != null ? `$${Math.round(t.price)}` : '<span class="muted">see site</span>'}${priceNotes ? `<small>${esc(priceNotes)}</small>` : ''}</td>
-        <td class="t-book">${t.bookUrl ? `<a class="book" href="${esc(t.bookUrl)}" target="_blank" rel="noopener">Book ↗</a>` : ''}</td>
+        <td class="t-book">${t.bookUrl ? `<a class="book" href="${esc(t.bookUrl)}" target="_blank" rel="noopener" title="${esc(bookTitle(t, c))}">Book ↗</a>` : ''}</td>
       </tr>`;
     })
     .join('');
@@ -211,8 +215,7 @@ function render() {
   if (!rows.length) {
     if (!data.courses.length) empty.textContent = `No courses on file within ${data.radius} miles. Try a wider radius.`;
     else if (data.teeTimes.length) empty.textContent = 'Nothing matches these filters. Widen the time window, price, or difficulty.';
-    else if (!data.sample) empty.innerHTML = `No open tee times came back for ${esc(fmtDate(data.date))}. Plenty of New England courses close for the winter. Try a spring date, or tick “Show sample times” to see how it works.`;
-    else empty.textContent = 'No sample tee times for this search.';
+    else empty.innerHTML = `No open tee times came back for ${esc(fmtDate(data.date))}. Plenty of New England courses close for the winter, and most only open their tee sheets 7–10 days ahead.`;
   }
 
   renderCourses();
@@ -273,7 +276,6 @@ $('#locate').addEventListener('click', () => {
 for (const el of ['#sort', '#from', '#to']) $(el).addEventListener('change', () => data && render());
 $('#maxprice').addEventListener('input', () => { updatePriceLabel(); if (data) render(); });
 $('#diff-chips').addEventListener('change', () => data && render());
-$('#sample').addEventListener('change', () => data && runSearch());
 
 initTimeWindow();
 restore();

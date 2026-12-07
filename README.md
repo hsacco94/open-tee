@@ -17,12 +17,11 @@ On Vercel, `api/teetimes.js` runs as a serverless function and everything else i
 
 ```
 index.html / app.js / styles.css   front end: search form, merged table, filters, sort
-api/teetimes.js                    GET /api/teetimes?zip=02139&radius=20&date=YYYY-MM-DD&players=2&holes=any[&sample=1]
+api/teetimes.js                    GET /api/teetimes?zip=02139&radius=20&date=YYYY-MM-DD&players=2&holes=any
 lib/search.js                      picks courses in the radius, fetches them in parallel (9s timeout, 5-min cache), merges
 lib/courses.json                   the course registry: location, scorecard, slope/rating, booking platform + ids
 lib/adapters/*.js                  one fetcher per booking platform -> [{time, price, spots, holes, ...}]
 lib/difficulty.js                  slope -> Easy (<115) / Moderate (<123) / Challenging (<131) / Hard
-lib/sample.js                      clearly-labeled sample times for trying the UI in the off-season
 ```
 
 `research/PLATFORMS.md` has the full fetch recipe for each platform, and `research/courses.json` has the source data and notes behind `lib/courses.json`.
