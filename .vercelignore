@@ -1,0 +1,5 @@
+# Keep repo-only files off the public site.
+README.md
+research
+test
+dev.js

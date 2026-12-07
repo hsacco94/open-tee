@@ -1,0 +1,907 @@
+{
+  "generated": "2026-12-06",
+  "home": {
+    "name": "Cambridge, MA",
+    "lat": 42.3601,
+    "lng": -71.0942
+  },
+  "notes": "distance_mi is the straight-line distance from home. Scorecard values come from course or operator scorecards where available, otherwise from BlueGolf/GolfPass/18Birdies/Golfify; USGA NCRDB returns 403 to scripts. 9-hole courses carry 9-hole ratings. verified=true means the course's own endpoint returned a valid response (an empty list counts). See PLATFORMS.md for the fetch recipes.",
+  "courses": [
+    {
+      "id": "fresh-pond",
+      "name": "Fresh Pond Golf Course (Thomas P. O'Neill Jr. Golf Course)",
+      "town": "Cambridge",
+      "lat": 42.3858,
+      "lng": -71.1576,
+      "distance_mi": 3.7,
+      "holes": 9,
+      "par": 35,
+      "tees": "Blue (9-hole)",
+      "yardage": 2931,
+      "course_rating": 35.0,
+      "slope": 120,
+      "website": "https://freshpondgolf.com/",
+      "booking_url": "https://secure.cambridgema.gov/webtrac/web/search.html?module=GR",
+      "platform": "other",
+      "platform_detail": "webtrac (Vermont Systems)",
+      "platform_ids": {
+        "webtrac_base": "https://secure.cambridgema.gov/webtrac/web/",
+        "module": "GR",
+        "secondarycode": 1,
+        "simulator_secondarycode": 2
+      },
+      "verified": true,
+      "platform_blocked": false,
+      "tos_note": "Not reviewed (City of Cambridge / Vermont Systems WebTrac).",
+      "notes": "Results come back as HTML (not JSON), with no prices. The course is closed for winter, so 2026-12-07 returned 'no matching results'. The indoor simulator (secondarycode=2) returned 6 slots, which confirmed the parser. The booking window is only 2-3 days. Online booking is 9 holes; 18 holes requires emailing the pro shop.",
+      "scorecard_notes": "Golfify/GHIN-style data; GolfPass gives 2994, 35.1/120. Played as 18 from alternate tees: Blue/Blue 5862, 70.0/120, par 70.",
+      "scorecard_sources": [
+        "https://www.golfify.io/courses/fresh-pond-golf-course-fresh-pond",
+        "https://www.golfpass.com/travel-advisor/courses/722-fresh-pond-golf-course/scorecard-and-layout"
+      ]
+    },
+    {
+      "id": "william-j-devine-franklin-park",
+      "name": "William J. Devine Golf Course at Franklin Park",
+      "town": "Boston (Dorchester)",
+      "lat": 42.3006,
+      "lng": -71.0929,
+      "distance_mi": 4.1,
+      "holes": 18,
+      "par": 70,
+      "tees": "White",
+      "yardage": 5688,
+      "course_rating": 67.3,
+      "slope": 122,
+      "website": "https://cityofbostongolf.com/",
+      "booking_url": "https://williamjdevine.cps.golf/",
+      "platform": "other",
+      "platform_detail": "clubprophet_cps",
+      "platform_ids": {
+        "cps_subdomain": "williamjdevine"
+      },
+      "verified": false,
+      "platform_blocked": true,
+      "tos_note": null,
+      "notes": "Blocked: the Club Prophet CPS onlineapi TeeTimes endpoint returns a Cloudflare challenge (HTTP 403, cf-mitigated: challenge) to non-browser clients. Permit holders book on cityofbostonwjdph.cps.golf.",
+      "scorecard_notes": "Official City of Boston card. Blue 6013, 69.5/126.",
+      "scorecard_sources": [
+        "https://cityofbostongolf.com/course/scorecards"
+      ]
+    },
+    {
+      "id": "newton-commonwealth",
+      "name": "Newton Commonwealth Golf Course",
+      "town": "Newton",
+      "lat": 42.3434,
+      "lng": -71.1739,
+      "distance_mi": 4.2,
+      "holes": 18,
+      "par": 70,
+      "tees": "Blue (main men's tee; White is 4992)",
+      "yardage": 5354,
+      "course_rating": 67.0,
+      "slope": 119,
+      "website": "https://newtongc.com/",
+      "booking_url": "https://foreupsoftware.com/index.php/booking/21009/6440#/teetimes",
+      "platform": "foreup",
+      "platform_ids": {
+        "course_id": 21009,
+        "schedule_id": 6440,
+        "booking_class": 7756,
+        "booking_class_name": "Non Resident Tee Times",
+        "other_public_classes": {
+          "8304": "Senior Tee Times"
+        }
+      },
+      "verified": true,
+      "platform_blocked": false,
+      "tos_note": "Not confirmed: foreUP ToS and API Terms of Use are PDFs that could not be retrieved. foreUP publishes a separate API TOU, which suggests the booking endpoint is not licensed for third-party automated use.",
+      "notes": "Booking classes with online_booking_protected=1 (resident, season ticket, passes) need a login; 7756 is public. 59 tee times returned for 2026-12-08.",
+      "scorecard_notes": "BlueGolf, Golfify, 18Birdies agree; GolfPass shows older 65.8/122.",
+      "scorecard_sources": [
+        "https://course.bluegolf.com/bluegolf/course/course/newtoncommonwealthgc/detailedscorecard.htm"
+      ]
+    },
+    {
+      "id": "robert-t-lynch-brookline",
+      "name": "Robert T. Lynch Municipal Golf Course (Brookline Golf Course at Putterham)",
+      "town": "Brookline (Chestnut Hill)",
+      "lat": 42.3117,
+      "lng": -71.1583,
+      "distance_mi": 4.7,
+      "holes": 18,
+      "par": 70,
+      "tees": "White",
+      "yardage": 5759,
+      "course_rating": 68.1,
+      "slope": 119,
+      "website": "https://www.brooklinegolf.com/",
+      "booking_url": "https://foreupsoftware.com/index.php/booking/19865/2748#/teetimes",
+      "platform": "foreup",
+      "platform_ids": {
+        "course_id": 19865,
+        "schedule_id": 2748,
+        "booking_class": 7275,
+        "booking_class_name": "Winter Golf Rates",
+        "other_public_classes": {
+          "5748": "Junior Golf Rates"
+        }
+      },
+      "verified": true,
+      "platform_blocked": false,
+      "tos_note": "Not confirmed: foreUP ToS and API Terms of Use are PDFs that could not be retrieved. foreUP publishes a separate API TOU, which suggests the booking endpoint is not licensed for third-party automated use.",
+      "notes": "Public booking class looks seasonal ('Winter Golf Rates'); a different public class will probably replace 7275 in spring. Re-read booking_classes (online_booking_protected=0) from the booking page each season. A TeeItUp alias 'brookline-golf-course' (facility 6440) also exists, but the course site links to foreUP.",
+      "scorecard_notes": "Par/yardage from official site (no ratings published); rating from 18Birdies (GolfPass 68.1/116). GolfCore shows a par-71 White 5958 card, 68.4/117, so the card may have changed. Blue 6211, 70.4/121.",
+      "scorecard_sources": [
+        "https://www.brooklinegolf.com/scorecard",
+        "https://18birdies.com/golf-courses/club/95fc6300-86ac-11e4-8c28-020000005b00/brookline-golf-course"
+      ]
+    },
+    {
+      "id": "george-wright",
+      "name": "George Wright Golf Course",
+      "town": "Boston (Hyde Park)",
+      "lat": 42.2677,
+      "lng": -71.1351,
+      "distance_mi": 6.7,
+      "holes": 18,
+      "par": 70,
+      "tees": "White",
+      "yardage": 6096,
+      "course_rating": 68.6,
+      "slope": 123,
+      "website": "https://cityofbostongolf.com/",
+      "booking_url": "https://georgewright.cps.golf/",
+      "platform": "other",
+      "platform_detail": "clubprophet_cps",
+      "platform_ids": {
+        "cps_subdomain": "georgewright"
+      },
+      "verified": false,
+      "platform_blocked": true,
+      "tos_note": null,
+      "notes": "Blocked: the Club Prophet CPS onlineapi TeeTimes endpoint returns a Cloudflare challenge (HTTP 403, cf-mitigated: challenge) to non-browser clients. The web app root also returned the Cloudflare 'Verifying your browser' page. Permit holders book on cityofbostongwph.cps.golf.",
+      "scorecard_notes": "Official City of Boston card. Blue 6440, 69.5/126 (some aggregators list 6506, 71.9/133).",
+      "scorecard_sources": [
+        "https://cityofbostongolf.com/course/scorecards"
+      ]
+    },
+    {
+      "id": "presidents",
+      "name": "Presidents Golf Course",
+      "town": "Quincy",
+      "lat": 42.27,
+      "lng": -71.0425,
+      "distance_mi": 6.8,
+      "holes": 18,
+      "par": 70,
+      "tees": "Blue (middle)",
+      "yardage": 5280,
+      "course_rating": 66.0,
+      "slope": 117,
+      "website": null,
+      "booking_url": "https://presidents-golf-course.book.teeitup.com/",
+      "platform": "teeitup",
+      "platform_ids": {
+        "facility_id": 17943,
+        "alias": "presidents-golf-course"
+      },
+      "verified": true,
+      "platform_blocked": false,
+      "tos_note": "Not confirmed: GolfNow/TeeItUp terms could not be retrieved during research (connection refused / 404). GolfNow-family consumer terms typically prohibit robots and scrapers; assume automated access is ToS-restricted.",
+      "notes": "Endpoint test 2026-12-08: 46 tee times. No official website found. The alias resolves to facility 17943, the same id GolfNow/TeeOff use for Presidents. Not cross-checked against a link the course itself publishes.",
+      "scorecard_notes": "BlueGolf. Older listings: 5260, 64.3/108.",
+      "scorecard_sources": [
+        "https://course.bluegolf.com/bluegolf/course/course/presidentsgc/detailedscorecard.htm"
+      ]
+    },
+    {
+      "id": "mount-hood",
+      "name": "Mount Hood Golf Course",
+      "town": "Melrose",
+      "lat": 42.4516,
+      "lng": -71.0374,
+      "distance_mi": 7.0,
+      "holes": 18,
+      "par": 69,
+      "tees": "White",
+      "yardage": 5312,
+      "course_rating": 65.7,
+      "slope": 117,
+      "website": "https://sagamoregolf.com/",
+      "booking_url": "https://fox.tenfore.golf/mounthood",
+      "platform": "other",
+      "platform_detail": "tenfore",
+      "platform_ids": {
+        "vanity": "mounthood",
+        "golfCourseID": 16526
+      },
+      "verified": false,
+      "platform_blocked": true,
+      "tos_note": null,
+      "notes": "Blocked: TenFore TeeTimes/Search requires a reCAPTCHA Enterprise token (X-Recaptcha-Token). Without it the API returns 400 'Request could not be verified'.",
+      "scorecard_notes": "BlueGolf. Coordinates are park centroid.",
+      "scorecard_sources": [
+        "https://course.bluegolf.com/bluegolf/course/course/mounthoodgc/detailedscorecard.htm"
+      ]
+    },
+    {
+      "id": "granite-links",
+      "name": "Granite Links Golf Club",
+      "town": "Quincy",
+      "lat": 42.2422,
+      "lng": -71.0576,
+      "distance_mi": 8.4,
+      "holes": 27,
+      "par": 71,
+      "tees": "Blue (Milton/Quincy 18)",
+      "yardage": 6379,
+      "course_rating": 71.3,
+      "slope": 130,
+      "website": "https://www.granitelinks.com/",
+      "booking_url": "https://www.granitelinks.com/reserve-a-tee-time",
+      "platform": "other",
+      "platform_detail": "northstar",
+      "platform_ids": {},
+      "verified": false,
+      "platform_blocked": false,
+      "tos_note": null,
+      "notes": "Northstar (globalnorthstar) Liferay/JSF guest tee-time portlet. It uses stateful javax.faces.ViewState postbacks and no JSON API was found. 27 holes; the nines rotate and one is members-only.",
+      "scorecard_notes": "Built from official 9-hole Blue ratings (Milton 35.4/133 + Quincy 35.9/127); nines rotate.",
+      "scorecard_sources": [
+        "https://www.granitelinks.com/milton-9",
+        "https://www.granitelinks.com/quincy-9"
+      ]
+    },
+    {
+      "id": "stoneham-oaks",
+      "name": "Stoneham Oaks Golf Course",
+      "town": "Stoneham",
+      "lat": 42.4842,
+      "lng": -71.1135,
+      "distance_mi": 8.6,
+      "holes": 9,
+      "par": 27,
+      "tees": "Back",
+      "yardage": 1125,
+      "course_rating": 26.9,
+      "slope": 81,
+      "website": "https://www.stonehamoaks.com/",
+      "booking_url": "https://stoneham-oaks-golf-course.book.teeitup.com/",
+      "platform": "teeitup",
+      "platform_ids": {
+        "facility_id": 13987,
+        "alias": "stoneham-oaks-golf-course"
+      },
+      "verified": true,
+      "platform_blocked": false,
+      "tos_note": "Not confirmed: GolfNow/TeeItUp terms could not be retrieved during research (connection refused / 404). GolfNow-family consumer terms typically prohibit robots and scrapers; assume automated access is ToS-restricted.",
+      "notes": "Endpoint test 2026-12-08: tee times returned. 9-hole par-3 course. Linked from sterlinggolf.com (operator).",
+      "scorecard_notes": "Par-3 course; low-confidence rating (18Birdies/GolfCore).",
+      "scorecard_sources": [
+        "https://www.stonehamoaks.com/course/scorecard/"
+      ]
+    },
+    {
+      "id": "unicorn",
+      "name": "Unicorn Golf Course",
+      "town": "Stoneham",
+      "lat": 42.4866,
+      "lng": -71.112,
+      "distance_mi": 8.8,
+      "holes": 9,
+      "par": 35,
+      "tees": "Blue",
+      "yardage": 3234,
+      "course_rating": 35.4,
+      "slope": 126,
+      "website": "https://www.unicorngc.com/",
+      "booking_url": "https://unicorn-golf-course.book.teeitup.golf/",
+      "platform": "teeitup",
+      "platform_ids": {
+        "facility_id": 13988,
+        "alias": "unicorn-golf-course"
+      },
+      "verified": true,
+      "platform_blocked": false,
+      "tos_note": "Not confirmed: GolfNow/TeeItUp terms could not be retrieved during research (connection refused / 404). GolfNow-family consumer terms typically prohibit robots and scrapers; assume automated access is ToS-restricted.",
+      "notes": "Endpoint test 2026-12-08: 62 tee times. 9-hole course. Spring dates return teetimes [] with a 'Tee times will be available to book from...' message.",
+      "scorecard_notes": "Official site lists 18-hole equivalent 70.8/125; Golfify 35.8/127.",
+      "scorecard_sources": [
+        "https://www.unicorngc.com/",
+        "https://www.golfpass.com/travel-advisor/courses/7269-unicorn-golf-course/scorecard-and-layout"
+      ]
+    },
+    {
+      "id": "leo-j-martin",
+      "name": "Leo J. Martin Memorial Golf Course",
+      "town": "Weston",
+      "lat": 42.3322,
+      "lng": -71.2666,
+      "distance_mi": 9.0,
+      "holes": 18,
+      "par": 71,
+      "tees": "White",
+      "yardage": 6060,
+      "course_rating": 68.1,
+      "slope": 113,
+      "website": "https://www.statemadcrgolf.com/",
+      "booking_url": "https://leo-j-martin-memorial-golf-course.book.teeitup.com/",
+      "platform": "teeitup",
+      "platform_ids": {
+        "facility_id": 17926,
+        "alias": "leo-j-martin-memorial-golf-course"
+      },
+      "verified": true,
+      "platform_blocked": false,
+      "tos_note": "Not confirmed: GolfNow/TeeItUp terms could not be retrieved during research (connection refused / 404). GolfNow-family consumer terms typically prohibit robots and scrapers; assume automated access is ToS-restricted.",
+      "notes": "Endpoint test 2026-12-08: empty list. Linked from statemadcrgolf.com. Reportedly closed for renovation in 2026 and reopening in 2027, so an empty list is expected.",
+      "scorecard_notes": "Official DCR card. Blue 6240, 69.2/116. Renovation may change ratings.",
+      "scorecard_sources": [
+        "https://www.statemadcrgolf.com/wp-content/uploads/sites/8675/2022/12/leojmartin-scorecard.pdf"
+      ]
+    },
+    {
+      "id": "pine-meadows",
+      "name": "Pine Meadows Golf Course",
+      "town": "Lexington",
+      "lat": 42.4584,
+      "lng": -71.254,
+      "distance_mi": 10.6,
+      "holes": 9,
+      "par": 35,
+      "tees": "Blue (9-hole)",
+      "yardage": 2661,
+      "course_rating": 33.3,
+      "slope": 113,
+      "website": null,
+      "booking_url": null,
+      "platform": "unknown",
+      "platform_ids": {},
+      "verified": false,
+      "platform_blocked": false,
+      "tos_note": null,
+      "notes": "Town-owned 9-hole course run by New England Golf Corp. No online booking page found; book by phone at 781-862-5516. pinemeadowsgolf.com (Chronogolf club 12466) is a different course in Lebanon, PA. Do not use it.",
+      "scorecard_notes": "Derived from BlueGolf 18-hole Blue 5318, 66.6/113. No official card found.",
+      "scorecard_sources": [
+        "https://course.bluegolf.com/bluegolf/course/course/pinemeadowsgc"
+      ]
+    },
+    {
+      "id": "gannon",
+      "name": "Larry Gannon Municipal Golf Course",
+      "town": "Lynn",
+      "lat": 42.4871,
+      "lng": -70.9734,
+      "distance_mi": 10.7,
+      "holes": 18,
+      "par": 70,
+      "tees": "White",
+      "yardage": 5686,
+      "course_rating": 68.6,
+      "slope": 124,
+      "website": "https://gannongolfclub.com/",
+      "booking_url": "https://gannon.cps.golf/",
+      "platform": "other",
+      "platform_detail": "clubprophet_cps",
+      "platform_ids": {
+        "cps_subdomain": "gannon"
+      },
+      "verified": false,
+      "platform_blocked": true,
+      "tos_note": null,
+      "notes": "Blocked: the Club Prophet CPS onlineapi TeeTimes endpoint returns a Cloudflare challenge (HTTP 403, cf-mitigated: challenge) to non-browser clients. ",
+      "scorecard_notes": "GolfPass/18Birdies; Golfify lists 68.4/115.",
+      "scorecard_sources": [
+        "https://www.golfpass.com/travel-advisor/courses/7157-larry-gannon-municipal-golf-course/scorecard-and-layout"
+      ]
+    },
+    {
+      "id": "ponkapoag",
+      "name": "Ponkapoag Golf Course",
+      "town": "Canton",
+      "lat": 42.193,
+      "lng": -71.1129,
+      "distance_mi": 11.6,
+      "holes": 36,
+      "par": 72,
+      "tees": "White (Course #1)",
+      "yardage": 6086,
+      "course_rating": 69.9,
+      "slope": 121,
+      "website": "https://www.statemadcrgolf.com/",
+      "booking_url": "https://ponkapoag-golf-course.book.teeitup.com/",
+      "platform": "teeitup",
+      "platform_ids": {
+        "facility_id": 17927,
+        "alias": "ponkapoag-golf-course"
+      },
+      "verified": true,
+      "platform_blocked": false,
+      "tos_note": "Not confirmed: GolfNow/TeeItUp terms could not be retrieved during research (connection refused / 404). GolfNow-family consumer terms typically prohibit robots and scrapers; assume automated access is ToS-restricted.",
+      "notes": "Endpoint test 2026-12-08: 6 tee times. The DCR golf site links two aliases (ponkapoag-golf-course, ponkapoag-golf-course-2); both resolve to facility 17927, so split by teetimes[].courseId. mass.gov returns 403 to scripts; statemadcrgolf.com is the DCR golf site.",
+      "scorecard_notes": "36-hole facility. Values are Course #1 (official DCR card): Blue 6508, 72.0/128. Course #2: par 71, White 5762, 68.0/117. Coordinates are facility centroid.",
+      "scorecard_sources": [
+        "https://www.mass.gov/doc/ponkapoag-scorecard/download",
+        "https://www.statemadcrgolf.com/wp-content/uploads/sites/8675/2022/12/ponkapoag-2-scorecard.pdf"
+      ]
+    },
+    {
+      "id": "norwood-cc",
+      "name": "Norwood Country Club",
+      "town": "Norwood",
+      "lat": 42.1986,
+      "lng": -71.1821,
+      "distance_mi": 12.0,
+      "holes": 18,
+      "par": 71,
+      "tees": "White",
+      "yardage": 5382,
+      "course_rating": 65.2,
+      "slope": 111,
+      "website": "https://www.norwoodcc.com/",
+      "booking_url": "https://norwood-country-club.book.teeitup.golf/",
+      "platform": "teeitup",
+      "platform_ids": {
+        "facility_id": 5720,
+        "alias": "norwood-country-club"
+      },
+      "verified": true,
+      "platform_blocked": false,
+      "tos_note": "Not confirmed: GolfNow/TeeItUp terms could not be retrieved during research (connection refused / 404). GolfNow-family consumer terms typically prohibit robots and scrapers; assume automated access is ToS-restricted.",
+      "notes": "Endpoint test 2026-12-08: 67 tee times. ",
+      "scorecard_notes": "BlueGolf. Gold 5698, 66.7/113.",
+      "scorecard_sources": [
+        "https://course.bluegolf.com/bluegolf/course/course/norwoodcc/detailedscorecard.htm"
+      ]
+    },
+    {
+      "id": "braintree-municipal",
+      "name": "Braintree Municipal Golf Course",
+      "town": "Braintree",
+      "lat": 42.1925,
+      "lng": -71.0141,
+      "distance_mi": 12.3,
+      "holes": 18,
+      "par": 72,
+      "tees": "White",
+      "yardage": 6212,
+      "course_rating": 69.5,
+      "slope": 125,
+      "website": "https://www.braintreegolf.com/",
+      "booking_url": "https://braintree-municipal-golf-course.book.teeitup.com/",
+      "platform": "teeitup",
+      "platform_ids": {
+        "facility_id": 16026,
+        "alias": "braintree-municipal-golf-course"
+      },
+      "verified": true,
+      "platform_blocked": false,
+      "tos_note": "Not confirmed: GolfNow/TeeItUp terms could not be retrieved during research (connection refused / 404). GolfNow-family consumer terms typically prohibit robots and scrapers; assume automated access is ToS-restricted.",
+      "notes": "Endpoint test 2026-12-08: 26 tee times. Simulator bays use separate aliases (-simulator-1/-2); ignore those.",
+      "scorecard_notes": "Three newer sources agree; GolfPass older 70.0/123. Blue 6554, 71.4/125.",
+      "scorecard_sources": [
+        "https://www.golfpass.com/travel-advisor/courses/7056-braintree-municipal-golf-course/scorecard-and-layout"
+      ]
+    },
+    {
+      "id": "sandy-burr",
+      "name": "Sandy Burr Country Club",
+      "town": "Wayland",
+      "lat": 42.3564,
+      "lng": -71.3622,
+      "distance_mi": 13.7,
+      "holes": 18,
+      "par": 71,
+      "tees": "White",
+      "yardage": 5926,
+      "course_rating": 68.5,
+      "slope": 123,
+      "website": "https://sandyburr.com/",
+      "booking_url": "https://sandyburr.teesnap.net/",
+      "platform": "other",
+      "platform_detail": "teesnap",
+      "platform_ids": {
+        "subdomain": "sandyburr",
+        "course_id": 471,
+        "property_id": 430
+      },
+      "verified": true,
+      "platform_blocked": false,
+      "tos_note": "Not confirmed: Teesnap terms page returned 403 to fetch.",
+      "notes": "Online booking requires at least 2 players. 43 tee times returned for 2026-12-07.",
+      "scorecard_notes": "BlueGolf current card is par 71 (Teesnap description still says par 72 / 6427). Blue 6340, 70.9/126.",
+      "scorecard_sources": [
+        "https://course.bluegolf.com/bluegolf/course/course/newsandyburrcc/detailedscorecard.htm"
+      ]
+    },
+    {
+      "id": "sagamore-spring",
+      "name": "Sagamore Spring Golf Club",
+      "town": "Lynnfield",
+      "lat": 42.5593,
+      "lng": -71.0419,
+      "distance_mi": 14.0,
+      "holes": 18,
+      "par": 70,
+      "tees": "White",
+      "yardage": 5505,
+      "course_rating": 66.9,
+      "slope": 119,
+      "website": "https://sagamoregolf.com/",
+      "booking_url": "https://fox.tenfore.golf/sagamorespring",
+      "platform": "other",
+      "platform_detail": "tenfore",
+      "platform_ids": {
+        "vanity": "sagamorespring",
+        "golfCourseID": 16524
+      },
+      "verified": false,
+      "platform_blocked": true,
+      "tos_note": null,
+      "notes": "Blocked: TenFore TeeTimes/Search requires a reCAPTCHA Enterprise token (X-Recaptcha-Token). Without it the API returns 400 'Request could not be verified'.",
+      "scorecard_notes": "Low confidence: White ranges 66.5-67.2 / 114-119 across sources.",
+      "scorecard_sources": [
+        "https://course.bluegolf.com/bluegolf/course/course/sagamorespringgc/detailedscorecard.htm"
+      ]
+    },
+    {
+      "id": "wayland-cc",
+      "name": "Wayland Country Club",
+      "town": "Wayland",
+      "lat": 42.3794,
+      "lng": -71.3784,
+      "distance_mi": 14.6,
+      "holes": 18,
+      "par": 70,
+      "tees": "Blue",
+      "yardage": 6002,
+      "course_rating": 69.1,
+      "slope": 116,
+      "website": "https://www.wayland-country-club.com/",
+      "booking_url": "https://wayland-country-club.book.teeitup.com/",
+      "platform": "teeitup",
+      "platform_ids": {
+        "facility_id": 8844,
+        "alias": "wayland-country-club"
+      },
+      "verified": true,
+      "platform_blocked": false,
+      "tos_note": "Not confirmed: GolfNow/TeeItUp terms could not be retrieved during research (connection refused / 404). GolfNow-family consumer terms typically prohibit robots and scrapers; assume automated access is ToS-restricted.",
+      "notes": "Endpoint test 2026-12-08: empty list. The club website was unreachable from curl, so the alias was not cross-checked against a link the club publishes. Alias name and address (121 Old Sudbury Rd) match.",
+      "scorecard_notes": "Club's 2025 MGA figures. White 5461, 66.2/114.",
+      "scorecard_sources": [
+        "https://www.wayland-country-club.com/index.php/golf-course/the-course"
+      ]
+    },
+    {
+      "id": "brookmeadow",
+      "name": "Brookmeadow Country Club",
+      "town": "Canton",
+      "lat": 42.1574,
+      "lng": -71.1745,
+      "distance_mi": 14.6,
+      "holes": 18,
+      "par": 72,
+      "tees": "White",
+      "yardage": 6276,
+      "course_rating": 70.1,
+      "slope": 118,
+      "website": "https://www.brookmeadowgolf.com/",
+      "booking_url": "https://app.whoosh.io/patron/club/brookmeadow-country-club",
+      "platform": "other",
+      "platform_detail": "whoosh",
+      "platform_ids": {
+        "club_slug": "brookmeadow-country-club",
+        "club_uuid": "46408c7f-f9f0-433d-99fb-511a59e99f69"
+      },
+      "verified": false,
+      "platform_blocked": false,
+      "tos_note": null,
+      "notes": "Whoosh has an unauthenticated GraphQL endpoint (https://api.app.whoosh.io/private/api). The unauthenticatedClub query works and shows supportsPublic=true, but the tee-sheet queries need a session memberId/membershipTypeId and a Queue-it preflight. No working public recipe was found within the request budget.",
+      "scorecard_notes": "GolfPass and Golfify agree; Stymie lists 6200, 70.2/125.",
+      "scorecard_sources": [
+        "https://www.golfpass.com/travel-advisor/courses/7067-brookmeadow-country-club/scorecard-and-layout"
+      ]
+    },
+    {
+      "id": "sassamon-trace",
+      "name": "Sassamon Trace Golf Course",
+      "town": "Natick",
+      "lat": 42.2668,
+      "lng": -71.3633,
+      "distance_mi": 15.2,
+      "holes": 9,
+      "par": 32,
+      "tees": "White",
+      "yardage": 2167,
+      "course_rating": 30.8,
+      "slope": 108,
+      "website": "https://sassamontrace.com/",
+      "booking_url": "https://www.chronogolf.com/club/sassamon-trace",
+      "platform": "chronogolf",
+      "platform_ids": {
+        "club_id": 7397,
+        "course_id": 8444,
+        "affiliation_type_id": 30410,
+        "slug": "sassamon-trace",
+        "nb_holes": 9
+      },
+      "verified": true,
+      "platform_blocked": false,
+      "tos_note": "Not confirmed: Chronogolf/Lightspeed terms page could not be retrieved (404 / JS-rendered).",
+      "notes": "Returned [] for 2026-12-08 (closed for the season), which counts as a valid response.",
+      "scorecard_notes": "BlueGolf. Blue 2383, 31.6/113.",
+      "scorecard_sources": [
+        "https://course.bluegolf.com/bluegolf/course/course/sassamontracegc/detailedscorecard.htm"
+      ]
+    },
+    {
+      "id": "beverly-golf-tennis",
+      "name": "Beverly Golf & Tennis Club",
+      "town": "Beverly",
+      "lat": 42.5611,
+      "lng": -70.897,
+      "distance_mi": 17.1,
+      "holes": 18,
+      "par": 70,
+      "tees": "Blue (middle)",
+      "yardage": 5808,
+      "course_rating": 68.5,
+      "slope": 121,
+      "website": "https://beverlygolfandtennis.com/",
+      "booking_url": "https://beverlygolf.cps.golf/",
+      "platform": "other",
+      "platform_detail": "clubprophet_cps",
+      "platform_ids": {
+        "cps_subdomain": "beverlygolf"
+      },
+      "verified": false,
+      "platform_blocked": true,
+      "tos_note": null,
+      "notes": "Blocked: the Club Prophet CPS onlineapi TeeTimes endpoint returns a Cloudflare challenge (HTTP 403, cf-mitigated: challenge) to non-browser clients. ",
+      "scorecard_notes": "18Birdies/Eden.",
+      "scorecard_sources": [
+        "https://eden.golf/courses/beverly-golf-tennis-club"
+      ]
+    },
+    {
+      "id": "maynard",
+      "name": "Maynard Golf Course",
+      "town": "Maynard",
+      "lat": 42.4432,
+      "lng": -71.4497,
+      "distance_mi": 19.0,
+      "holes": 9,
+      "par": 35,
+      "tees": "White",
+      "yardage": 2853,
+      "course_rating": 34.1,
+      "slope": 119,
+      "website": "https://www.sterlinggolf.com/",
+      "booking_url": "https://maynard-golf-course.book.teeitup.golf/",
+      "platform": "teeitup",
+      "platform_ids": {
+        "facility_id": 15974,
+        "alias": "maynard-golf-course"
+      },
+      "verified": true,
+      "platform_blocked": false,
+      "tos_note": "Not confirmed: GolfNow/TeeItUp terms could not be retrieved during research (connection refused / 404). GolfNow-family consumer terms typically prohibit robots and scrapers; assume automated access is ToS-restricted.",
+      "notes": "Endpoint test 2026-12-08: empty list. 9 holes. Linked from sterlinggolf.com (operator).",
+      "scorecard_notes": "9-hole value derived as half of 18-hole White (68.2/119).",
+      "scorecard_sources": [
+        "https://www.golfpass.com/travel-advisor/courses/7171-maynard-golf-course/scorecard-and-layout"
+      ]
+    },
+    {
+      "id": "chelmsford-cc",
+      "name": "Chelmsford Country Club",
+      "town": "Chelmsford",
+      "lat": 42.5754,
+      "lng": -71.3659,
+      "distance_mi": 20.3,
+      "holes": 9,
+      "par": 33,
+      "tees": "White",
+      "yardage": 2368,
+      "course_rating": 31.9,
+      "slope": 108,
+      "website": "https://www.sterlinggolf.com/",
+      "booking_url": "https://chelmsford-country-club.book.teeitup.golf/",
+      "platform": "teeitup",
+      "platform_ids": {
+        "facility_id": 5723,
+        "alias": "chelmsford-country-club"
+      },
+      "verified": true,
+      "platform_blocked": false,
+      "tos_note": "Not confirmed: GolfNow/TeeItUp terms could not be retrieved during research (connection refused / 404). GolfNow-family consumer terms typically prohibit robots and scrapers; assume automated access is ToS-restricted.",
+      "notes": "Endpoint test 2026-12-08: empty list. 9 holes. Linked from sterlinggolf.com.",
+      "scorecard_notes": "Low confidence; sources disagree (31.8/107).",
+      "scorecard_sources": [
+        "https://www.golfpass.com/travel-advisor/courses/15469-chelmsford-country-club/scorecard-and-layout"
+      ]
+    },
+    {
+      "id": "marlborough-cc",
+      "name": "Marlborough Country Club",
+      "town": "Marlborough",
+      "lat": 42.3585,
+      "lng": -71.5187,
+      "distance_mi": 21.7,
+      "holes": 18,
+      "par": 71,
+      "tees": "White",
+      "yardage": 5637,
+      "course_rating": 68.7,
+      "slope": 134,
+      "website": "https://marlboroughcc.com/",
+      "booking_url": "https://marlboroughcc.com/",
+      "platform": "other",
+      "platform_detail": "northstar",
+      "platform_ids": {},
+      "verified": false,
+      "platform_blocked": false,
+      "tos_note": null,
+      "notes": "Northstar club-software site, same as Granite Links; no JSON tee-time API found. Semi-private membership club; confirm public tee times before listing.",
+      "scorecard_notes": "BlueGolf; club page shows 68.5/135.",
+      "scorecard_sources": [
+        "https://marlboroughcc.com/score-card-course-layout"
+      ]
+    },
+    {
+      "id": "stow-acres-south",
+      "name": "Stow Acres Country Club - South Course",
+      "town": "Stow",
+      "lat": 42.417,
+      "lng": -71.5296,
+      "distance_mi": 22.6,
+      "holes": 18,
+      "par": 72,
+      "tees": "White",
+      "yardage": 6132,
+      "course_rating": 69.5,
+      "slope": 124,
+      "website": "https://www.stowacres.com/",
+      "booking_url": "https://www.chronogolf.com/club/stow-acres-country-club",
+      "platform": "chronogolf",
+      "platform_ids": {
+        "club_id": 19738,
+        "course_id": 27974,
+        "affiliation_type_id": 146786,
+        "slug": "stow-acres-country-club",
+        "nb_holes": 18
+      },
+      "verified": true,
+      "platform_blocked": false,
+      "tos_note": "Not confirmed: Chronogolf/Lightspeed terms page could not be retrieved (404 / JS-rendered).",
+      "notes": "Widget clubId found in stowacres.com HTML (chronogolfSettings). Public booking range 10 days. 41 tee times for 2026-12-08.",
+      "scorecard_notes": "Rating from official site; yardage from Offcourse/Golfify. GolfPass shows par-71 White 5837, 68.5/124. Chronogolf lists par 71, 6231 yd.",
+      "scorecard_sources": [
+        "https://www.stowacres.com/north-and-south-course"
+      ]
+    },
+    {
+      "id": "stow-acres-north",
+      "name": "Stow Acres Country Club - North Course",
+      "town": "Stow",
+      "lat": 42.417,
+      "lng": -71.5296,
+      "distance_mi": 22.6,
+      "holes": 9,
+      "par": 35,
+      "tees": "White (9-hole)",
+      "yardage": 3155,
+      "course_rating": 34.1,
+      "slope": 121,
+      "website": "https://www.stowacres.com/",
+      "booking_url": "https://www.chronogolf.com/club/stow-acres-country-club",
+      "platform": "chronogolf",
+      "platform_ids": {
+        "club_id": 19738,
+        "course_id": 28002,
+        "affiliation_type_id": 146786,
+        "slug": "stow-acres-country-club",
+        "nb_holes": 9
+      },
+      "verified": true,
+      "platform_blocked": false,
+      "tos_note": "Not confirmed: Chronogolf/Lightspeed terms page could not be retrieved (404 / JS-rendered).",
+      "notes": "North is now 9 holes, par 35 (per the club and Chronogolf); query with nb_holes=9. Tee times returned for 2026-12-08.",
+      "scorecard_notes": "Now 9 holes per club; rating only from 18Birdies (tentative).",
+      "scorecard_sources": [
+        "https://www.stowacres.com/north-and-south-course"
+      ]
+    },
+    {
+      "id": "shaker-hills",
+      "name": "Shaker Hills Golf Club",
+      "town": "Harvard",
+      "lat": 42.5403,
+      "lng": -71.5488,
+      "distance_mi": 26.3,
+      "holes": 18,
+      "par": 72,
+      "tees": "White",
+      "yardage": 5873,
+      "course_rating": 69.4,
+      "slope": 128,
+      "website": "https://www.shakerhills.com/",
+      "booking_url": "https://shakerhillscc.cps.golf/",
+      "platform": "other",
+      "platform_detail": "clubprophet_cps",
+      "platform_ids": {
+        "cps_subdomain": "shakerhillscc"
+      },
+      "verified": false,
+      "platform_blocked": true,
+      "tos_note": null,
+      "notes": "Blocked: the Club Prophet CPS onlineapi TeeTimes endpoint returns a Cloudflare challenge (HTTP 403, cf-mitigated: challenge) to non-browser clients. ",
+      "scorecard_notes": "Official scorecard PDF. Blue 6345, 71.8/139.",
+      "scorecard_sources": [
+        "https://irp.cdn-website.com/059d398e/files/uploaded/15220_140463_Shaker_Hills_Golf_Club.pdf"
+      ]
+    },
+    {
+      "id": "juniper-hill-riverside",
+      "name": "Juniper Hill Golf Course - Riverside",
+      "town": "Northborough",
+      "lat": 42.3095,
+      "lng": -71.6251,
+      "distance_mi": 27.3,
+      "holes": 18,
+      "par": 71,
+      "tees": "Blue",
+      "yardage": 6098,
+      "course_rating": 68.8,
+      "slope": 119,
+      "website": "https://www.juniperhillgc.com/",
+      "booking_url": "https://juniperhill.cps.golf/",
+      "platform": "other",
+      "platform_detail": "clubprophet_cps",
+      "platform_ids": {
+        "cps_subdomain": "juniperhill"
+      },
+      "verified": false,
+      "platform_blocked": true,
+      "tos_note": null,
+      "notes": "Blocked: the Club Prophet CPS onlineapi TeeTimes endpoint returns a Cloudflare challenge (HTTP 403, cf-mitigated: challenge) to non-browser clients. At the edge of the radius. Booking page: https://juniperhill.cps.golf/onlineresweb/search-teetime. The facility also has the Lakeside course (par 71, Blue 6025 yd, 69.3/128).",
+      "scorecard_notes": "Official site. Lakeside: par 71, Blue 6025, 69.3/128.",
+      "scorecard_sources": [
+        "https://www.juniperhillgc.com/riverside",
+        "https://www.juniperhillgc.com/lakeside"
+      ]
+    },
+    {
+      "id": "olde-scotland-links",
+      "name": "Olde Scotland Links",
+      "town": "Bridgewater",
+      "lat": 41.9491,
+      "lng": -71.0129,
+      "distance_mi": 28.7,
+      "holes": 18,
+      "par": 72,
+      "tees": "White",
+      "yardage": 6015,
+      "course_rating": 68.7,
+      "slope": 116,
+      "website": "https://www.oldescotlandlinks.com/",
+      "booking_url": "https://7c60cf72-5f0a-45cc-bfcb-2075f12c45ab.book.teeitup.com/",
+      "platform": "teeitup",
+      "platform_ids": {
+        "facility_id": 15419,
+        "alias": "7c60cf72-5f0a-45cc-bfcb-2075f12c45ab"
+      },
+      "verified": true,
+      "platform_blocked": false,
+      "tos_note": "Not confirmed: GolfNow/TeeItUp terms could not be retrieved during research (connection refused / 404). GolfNow-family consumer terms typically prohibit robots and scrapers; assume automated access is ToS-restricted.",
+      "notes": "Endpoint test 2026-12-08: 20 tee times. The alias is a UUID, taken from the course site's TeeItUp links. At the edge of the radius.",
+      "scorecard_notes": "BlueGolf. Blue 6306, 70.3/124.",
+      "scorecard_sources": [
+        "https://course.bluegolf.com/bluegolf/course/course/oldescotlandlinks/detailedscorecard.htm"
+      ]
+    }
+  ]
+}

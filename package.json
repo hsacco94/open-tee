@@ -1,0 +1,12 @@
+{
+  "name": "open-tee",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Every open tee time within your radius, on one page.",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node dev.js",
+    "test": "node --test"
+  }
+}

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Open Tee — every tee time near you, on one page</title>
+  <meta name="description" content="Open Tee checks every golf course within your radius and lists open tee times by time, price, distance, and difficulty.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="brand" href="./">
+        <svg class="flag" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V3" /><path d="M6 4l11 3.5L6 11" class="flag-cloth"/><ellipse cx="9" cy="21" rx="6" ry="1.2" class="cup"/></svg>
+        <span>Open Tee</span>
+      </a>
+      <p class="tagline">Every open tee time near you, on one page instead of thirty.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <form id="search" class="search card" autocomplete="off">
+      <div class="field field-where">
+        <label for="zip">Starting from</label>
+        <div class="where-row">
+          <input id="zip" name="zip" inputmode="numeric" pattern="\d{5}" maxlength="5" placeholder="ZIP code" value="02139">
+          <button type="button" id="locate" class="btn-ghost" title="Use my current location">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7.5" fill="none"/></svg>
+            <span>Use my location</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="date">Date</label>
+        <input id="date" name="date" type="date">
+      </div>
+
+      <div class="field">
+        <span class="label" id="players-label">Players</span>
+        <div class="seg" role="radiogroup" aria-labelledby="players-label">
+          <label><input type="radio" name="players" value="1"><span>1</span></label>
+          <label><input type="radio" name="players" value="2" checked><span>2</span></label>
+          <label><input type="radio" name="players" value="3"><span>3</span></label>
+          <label><input type="radio" name="players" value="4"><span>4</span></label>
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="label" id="holes-label">Holes</span>
+        <div class="seg" role="radiogroup" aria-labelledby="holes-label">
+          <label><input type="radio" name="holes" value="any" checked><span>Any</span></label>
+          <label><input type="radio" name="holes" value="9"><span>9</span></label>
+          <label><input type="radio" name="holes" value="18"><span>18</span></label>
+        </div>
+      </div>
+
+      <div class="field field-radius">
+        <label for="radius">Within <output id="radius-out">20</output> miles</label>
+        <input id="radius" name="radius" type="range" min="5" max="50" step="5" value="20">
+      </div>
+
+      <div class="field field-go">
+        <button type="submit" class="btn-primary" id="go">Find tee times</button>
+      </div>
+
+      <label class="sample-toggle">
+        <input type="checkbox" id="sample" name="sample">
+        <span>Show sample times (for trying it out while courses are closed)</span>
+      </label>
+    </form>
+
+    <section id="results" class="results" hidden>
+      <div id="sample-banner" class="banner" hidden>
+        <strong>Sample data.</strong> These are made-up tee times to show how Open Tee works. They are not real availability, and the Book links go to each course's actual booking page.
+      </div>
+
+      <div class="summary-row">
+        <h1 id="summary" class="summary"></h1>
+        <div class="sort">
+          <label for="sort">Sort by</label>
+          <select id="sort">
+            <option value="time">Time</option>
+            <option value="price">Price, low to high</option>
+            <option value="distance">Distance</option>
+            <option value="easy">Difficulty, easiest first</option>
+            <option value="hard">Difficulty, hardest first</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="filters card">
+        <div class="filter">
+          <span class="label">Tee off between</span>
+          <div class="time-window">
+            <select id="from" aria-label="Earliest tee time"></select>
+            <span>and</span>
+            <select id="to" aria-label="Latest tee time"></select>
+          </div>
+        </div>
+        <div class="filter">
+          <label for="maxprice" class="label">Max price <output id="maxprice-out">any</output></label>
+          <input id="maxprice" type="range" min="20" max="200" step="5" value="200">
+        </div>
+        <div class="filter">
+          <span class="label">Difficulty</span>
+          <div class="chips" id="diff-chips">
+            <label class="chip d-easy"><input type="checkbox" value="easy" checked><span>Easy</span></label>
+            <label class="chip d-moderate"><input type="checkbox" value="moderate" checked><span>Moderate</span></label>
+            <label class="chip d-challenging"><input type="checkbox" value="challenging" checked><span>Challenging</span></label>
+            <label class="chip d-hard"><input type="checkbox" value="hard" checked><span>Hard</span></label>
+            <label class="chip d-unrated"><input type="checkbox" value="unrated" checked><span>Unrated</span></label>
+          </div>
+        </div>
+      </div>
+
+      <div class="card table-card">
+        <table class="scorecard" id="table">
+          <thead>
+            <tr>
+              <th scope="col">Time</th>
+              <th scope="col">Course</th>
+              <th scope="col" class="num">Miles</th>
+              <th scope="col">Difficulty</th>
+              <th scope="col" class="num">Holes</th>
+              <th scope="col" class="num">Open</th>
+              <th scope="col" class="num">Price</th>
+              <th scope="col"><span class="sr-only">Book</span></th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <p id="empty" class="empty" hidden></p>
+      </div>
+
+      <details class="card courses" id="courses-panel">
+        <summary><span id="courses-summary">Courses searched</span></summary>
+        <ul id="course-list" class="course-list"></ul>
+      </details>
+    </section>
+
+    <section id="loading" class="loading" hidden aria-live="polite">
+      <div class="ball" aria-hidden="true"></div>
+      <p id="loading-text">Checking tee sheets…</p>
+    </section>
+
+    <p id="error" class="error" role="alert" hidden></p>
+  </main>
+
+  <footer class="wrap foot">
+    <p>Open Tee reads each course's public booking page. Prices and openings can change at any moment; you always book on the course's own site. Difficulty comes from USGA slope rating (113 is average).</p>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
